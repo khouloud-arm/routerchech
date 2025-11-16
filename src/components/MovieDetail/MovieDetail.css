@@ -1,0 +1,8 @@
+.movie-detail{ padding:18px; background:transparent; }
+.btn-back{ background:transparent; border:none; color:var(--accent-2,#2575fc); font-weight:700; margin-bottom:12px; cursor:pointer; }
+.detail-grid{ display:grid; grid-template-columns: 320px 1fr; gap:18px; align-items:start; }
+.poster img{ width:100%; border-radius:12px; box-shadow:0 12px 40px rgba(16,24,40,0.08); }
+.info h2{ margin-top:0; }
+.info .rate{ color:var(--muted,#6b7280); font-weight:600; }
+.trailer .embed{ margin-top:12px; border-radius:10px; overflow:hidden; box-shadow: 0 8px 30px rgba(16,24,40,0.08); }
+@media (max-width:800px){ .detail-grid{ grid-template-columns: 1fr; } .poster{ order: -1 } }

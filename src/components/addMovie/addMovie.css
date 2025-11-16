@@ -1,0 +1,294 @@
+/* ===== VARIABLES MODERNES ===== */
+:root {
+  /* Couleurs modernes (inspirées Tailwind) */
+  --slate-50: #f8fafc;
+  --slate-100: #f1f5f9;
+  --slate-200: #e2e8f0;
+  --slate-300: #cbd5e1;
+  --slate-400: #94a3b8;
+  --slate-500: #64748b;
+  --slate-600: #475569;
+  --slate-700: #334155;
+  --slate-800: #1e293b;
+  --slate-900: #0f172a;
+  
+  --indigo-500: #6366f1;
+  --indigo-600: #4f46e5;
+  --amber-400: #fbbf24;
+  --amber-500: #f59e0b;
+  --red-500: #ef4444;
+  
+  /* Gradients modernes */
+  --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --gradient-surface: linear-gradient(180deg, rgba(255,255,255,0.98) 0%, rgba(248,250,252,0.98) 100%);
+  
+  /* Effets glassmorphism */
+  --glass-bg: rgba(255, 255, 255, 0.25);
+  --glass-border: rgba(255, 255, 255, 0.18);
+  --backdrop-blur: blur(12px);
+  
+  /* Espacement cohérent */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  
+  /* Ombres modernes */
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.04);
+  --shadow-md: 0 8px 30px rgba(0,0,0,0.08);
+  --shadow-lg: 0 20px 50px rgba(0,0,0,0.12);
+  --shadow-glow: 0 10px 30px rgba(99, 102, 241, 0.25);
+}
+
+/* ===== COMPOSANT MODAL MODERNISÉ ===== */
+.addmovie-modal .modal-content {
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--glass-border);
+  background: var(--gradient-surface);
+  backdrop-filter: var(--backdrop-blur);
+  padding: 0;
+  box-shadow: var(--shadow-lg);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Effet de bordure lumineuse */
+.addmovie-modal .modal-content::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--indigo-500), transparent);
+}
+
+.addmovie-modal .modal-header {
+  border-bottom: 1px solid rgba(15,23,42,0.05);
+  padding: 1.5rem 2rem 1rem;
+  background: transparent;
+}
+
+.addmovie-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--slate-900) 0%, var(--slate-700) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin: 0;
+}
+
+.addmovie-subtitle {
+  font-size: 0.875rem;
+  color: var(--slate-500);
+  margin-top: 0.25rem;
+  font-weight: 400;
+}
+
+/* ===== FORMULAIRE AVEC MICRO-INTERACTIONS ===== */
+.addmovie-form {
+  padding: 1rem 2rem 0;
+}
+
+.addmovie-form .form-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--slate-700);
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+.input-modern {
+  width: 100%;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--slate-200);
+  padding: 0.75rem 1rem;
+  font-size: 0.95rem;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.input-modern:focus {
+  border-color: var(--indigo-500);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+  transform: translateY(-1px);
+  background: white;
+  outline: none;
+}
+
+/* ===== BOUTONS REDESIGNÉS ===== */
+.btn-modern {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-modern::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: left 0.5s;
+}
+
+.btn-modern:hover::before {
+  left: 100%;
+}
+
+.btn-gradient {
+  background: var(--gradient-primary);
+  color: white !important;
+  box-shadow: var(--shadow-md);
+}
+
+.btn-gradient:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-glow);
+}
+
+.btn-light-ghost {
+  background: transparent;
+  border: 1.5px solid var(--slate-300) !important;
+  color: var(--slate-700) !important;
+}
+
+.btn-light-ghost:hover {
+  border-color: var(--indigo-500) !important;
+  color: var(--indigo-600) !important;
+  background: rgba(99, 102, 241, 0.04);
+  transform: translateY(-1px);
+}
+
+/* ===== PREVIEW AVEC EFFET GLASS ===== */
+.addmovie-grid {
+  display: grid;
+  grid-template-columns: 1fr 200px;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.addmovie-preview .preview-card {
+  height: 280px;
+  width: 100%;
+  border-radius: var(--radius-lg);
+  background: var(--gradient-surface);
+  border: 1.5px solid var(--glass-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+  backdrop-filter: var(--backdrop-blur);
+}
+
+.addmovie-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.addmovie-preview img:hover { 
+  transform: scale(1.05); 
+}
+
+.preview-placeholder {
+  color: var(--slate-400);
+  font-size: 0.875rem;
+  text-align: center;
+  padding: 1rem;
+}
+
+.preview-error {
+  color: var(--red-500);
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+/* ===== SYSTÈME D'ÉTOILES AMÉLIORÉ ===== */
+.stars { 
+  display: flex; 
+  gap: 4px; 
+  margin-top: 0.5rem;
+}
+
+.star {
+  background: transparent;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: var(--slate-300);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  padding: 0;
+  line-height: 1;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+}
+
+.star:hover { 
+  transform: scale(1.2) translateY(-2px); 
+  color: var(--amber-400);
+}
+
+.star.filled { 
+  color: var(--amber-500);
+  transform: scale(1.1);
+}
+
+/* ===== RESPONSIVE AMÉLIORÉ ===== */
+@media (max-width: 640px) {
+  .addmovie-modal .modal-dialog {
+    margin: 1rem;
+    max-width: none;
+  }
+  
+  .addmovie-grid { 
+    grid-template-columns: 1fr; 
+    gap: 1rem;
+  }
+  
+  .addmovie-preview .preview-card { 
+    height: 200px; 
+    order: -1; /* Place la preview en premier */
+  }
+  
+  .addmovie-modal .modal-header,
+  .addmovie-form {
+    padding: 1rem 1.25rem;
+  }
+}
+
+@media (min-width: 641px) {
+  .addmovie-modal .modal-dialog {
+    max-width: 560px;
+  }
+}
+
+/* Animation d'entrée subtile */
+@keyframes modalEnter {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.addmovie-modal .modal-content {
+  animation: modalEnter 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}

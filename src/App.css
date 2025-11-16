@@ -1,0 +1,229 @@
+/* ===== VARIABLES GLOBALES ===== */
+:root {
+  --app-bg: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  --app-min-height: 100vh;
+  --app-max-width: 1440px;
+  --app-padding: 0;
+  --font-primary: 'Inter', 'SF Pro Display', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'SF Mono', 'Fira Code', monospace;
+}
+
+/* ===== RESET MODERNE ===== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ===== APP CONTAINER ULTRA-MODERNE ===== */
+.App {
+  min-height: var(--app-min-height);
+  background: var(--app-bg);
+  font-family: var(--font-primary);
+  line-height: 1.6;
+  color: #0f172a;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  
+  /* Layout moderne */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  
+  /* Effets visuels subtils */
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Arrière-plan dynamique avec effets de particules */
+.App::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(circle at 15% 50%, rgba(120, 119, 198, 0.05) 0%, transparent 50%),
+    radial-gradient(circle at 85% 30%, rgba(255, 119, 198, 0.05) 0%, transparent 50%),
+    radial-gradient(circle at 50% 80%, rgba(120, 220, 255, 0.04) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* ===== HEADER PRINCIPAL ===== */
+.App-header {
+  width: 100%;
+  padding: 2rem 1.5rem 1.5rem;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.05);
+}
+
+.App-title {
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 800;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.02em;
+}
+
+.App-subtitle {
+  font-size: 1.125rem;
+  color: #64748b;
+  font-weight: 400;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* ===== CONTENU PRINCIPAL ===== */
+.App-main {
+  width: 100%;
+  max-width: var(--app-max-width);
+  padding: 2rem 1.5rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ===== COMPOSANTS DE L'APP ===== */
+.App-filters {
+  width: 100%;
+  max-width: 900px;
+  margin-bottom: 2.5rem;
+}
+
+.App-content {
+  width: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ===== FOOTER MODERNE ===== */
+.App-footer {
+  width: 100%;
+  padding: 2rem 1.5rem;
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
+  margin-top: auto;
+}
+
+.App-footer p {
+  color: #64748b;
+  font-size: 0.875rem;
+}
+
+/* ===== ÉTATS DE CHARGEMENT ===== */
+.App.loading {
+  cursor: progress;
+}
+
+.App.loading::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(5px);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ===== ANIMATIONS D'ENTRÉE ===== */
+@keyframes appEnter {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.App {
+  animation: appEnter 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* ===== MODES THÉMATIQUES ===== */
+.App.dark {
+  --app-bg: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  color: #f8fafc;
+}
+
+.App.dark .App-header {
+  background: rgba(15, 23, 42, 0.8);
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+.App.dark .App-footer {
+  background: rgba(15, 23, 42, 0.6);
+  border-top-color: rgba(255, 255, 255, 0.1);
+}
+
+/* ===== RESPONSIVE AVANCÉ ===== */
+@media (max-width: 768px) {
+  .App-header {
+    padding: 1.5rem 1rem 1rem;
+  }
+  
+  .App-main {
+    padding: 1.5rem 1rem;
+  }
+  
+  .App-footer {
+    padding: 1.5rem 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .App-header {
+    padding: 1rem 0.75rem 0.75rem;
+  }
+  
+  .App-main {
+    padding: 1rem 0.75rem;
+  }
+  
+  .App-title {
+    font-size: 1.75rem;
+  }
+  
+  .App-subtitle {
+    font-size: 1rem;
+  }
+}
+
+/* ===== ACCESSIBILITÉ ===== */
+@media (prefers-reduced-motion: reduce) {
+  .App {
+    animation: none;
+  }
+}
+
+/* Focus visible pour la navigation au clavier */
+.App *:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ===== IMPORTS DE POLICES (à ajouter dans HTML) ===== */
+/*
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+*/
